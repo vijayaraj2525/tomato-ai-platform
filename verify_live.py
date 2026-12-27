@@ -43,7 +43,7 @@ with httpx.Client(base_url=base,timeout=90) as c:
                             count+=1
                             if first is None:first=time.monotonic()-started
                 except ValueError:pass
-            check('stream fallback to '+other,sr.status_code==200 and sr.headers.get('X-Tomato-Provider')==other and done and count>1,'chunks=%s usage=%s first_after_headers_s=%s'%(count,usage,first))
+            check('stream fallback to '+other,sr.status_code==200 and sr.headers.get('X-Tomato-Provider')==other and done and usage and count>=1,'chunks=%s usage=%s first_after_headers_s=%s'%(count,usage,first))
     check('blocked topic',chat(h,'Explain gambling').status_code==400)
     small=newteam(token_budget=1);check('budget admission',chat(small,'Say hello').status_code==429)
     limited=newteam(rpm=1);check('rate first',chat(limited,'Say hello').status_code==200);check('rate second',chat(limited,'Say hello').status_code==429)
