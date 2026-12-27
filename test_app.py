@@ -8,6 +8,11 @@ def client(tmp_path,monkeypatch):
   assert '9876543210' not in str(b)
   return {'id':'test','model':p,'choices':[{'index':0,'message':{'role':'assistant','content':'ok'},'finish_reason':'stop'}],'usage':{'prompt_tokens':10,'completion_tokens':2,'total_tokens':12}}
  monkeypatch.setattr(m,'upstream',fake)
+ async def fake_events(p,b):
+  assert '9876543210' not in str(b)
+  yield {'choices':[{'delta':{'content':'ok'},'index':0}]}
+  yield {'choices':[],'usage':{'prompt_tokens':10,'completion_tokens':2,'total_tokens':12}}
+ monkeypatch.setattr(m,'provider_events',fake_events)
  with TestClient(m.app) as c:yield c
 
 def key(c,**opts):return {'Authorization':'Bearer '+c.post('/api/eval/team',json=opts).json()['api_key']}
