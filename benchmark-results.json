@@ -1,0 +1,16 @@
+{
+  "mode": "local ASGI, actual HTTPX/SSE adapter with simulated HTTP transport, no provider/network billing",
+  "python": "3.8.10",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.29",
+  "concurrent_requests": 50,
+  "peak_overlapping_upstream_streams": 50,
+  "successful": 50,
+  "elapsed_s": 1.57,
+  "throughput_streams_s": 31.84,
+  "gateway_first_chunk_overhead_p50_ms": 19.901,
+  "gateway_first_chunk_overhead_p95_ms": 22.794,
+  "gateway_completion_overhead_p95_ms": 32.189,
+  "provider_attempts": 50,
+  "first_chunk_target_met": true,
+  "completion_target_met": true
+}
